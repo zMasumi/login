@@ -1,0 +1,50 @@
+<div style="max-width: 350px; margin: 80px auto; padding: 30px; border: 2px solid #333; border-radius: 12px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f9f9f9; box-shadow: 0 8px 16px rgba(0,0,0,0.1);">
+    
+    <h2 style="text-align: center; color: #333; margin-bottom: 25px;">Login Page</h2>
+
+    <div style="margin-bottom: 20px;">
+        <label for="username" style="display: block; margin-bottom: 5px; font-weight: bold;">Username:</label>
+        <input type="text" id="username" placeholder="Enter username" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;">
+    </div>
+
+    <div style="margin-bottom: 25px;">
+        <label for="password" style="display: block; margin-bottom: 5px; font-weight: bold;">Password:</label>
+        <input type="password" id="password" placeholder="Enter password" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;">
+    </div>
+
+    <button id="loginBtn" style="width: 100%; padding: 12px; background-color: #1a73e8; color: white; border: none; border-radius: 5px; font-size: 1rem; cursor: pointer; font-weight: bold;">
+        Sign In
+    </button>
+
+    <p id="auth-status" style="text-align: center; margin-top: 15px; font-weight: 500; min-height: 20px;"></p>
+
+</div>
+
+<script>
+    /**
+     * Documentation:
+     * Purpose: Handles the validation of the login credentials using DOM manipulation.
+     */
+    const loginButton = document.getElementById('loginBtn');
+    const statusDisplay = document.getElementById('auth-status');
+
+    // Adding event listener to process the login click
+    loginButton.addEventListener('click', function() {
+        // Fetching current values from the DOM input elements
+        const userValue = document.getElementById('username').value.trim();
+        const passValue = document.getElementById('password').value.trim();
+
+        // Basic validation logic
+        if (userValue === "" || passValue === "") {
+            statusDisplay.textContent = "Please fill in all fields.";
+            statusDisplay.style.color = "#d93025"; // Error Red
+        } else if (passValue.length < 8) {
+            statusDisplay.textContent = "Password must be at least 8 characters.";
+            statusDisplay.style.color = "#f29900"; // Warning Orange
+        } else {
+            statusDisplay.textContent = "Access Granted. Welcome, " + userValue + "!";
+            statusDisplay.style.color = "#188038"; // Success Green
+            console.log("Authentication successful for user:", userValue);
+        }
+    });
+</script>
